@@ -75,9 +75,5 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
   `]
 })
 export class LinkListItemXYZComponent {
-  @Input() href: string = '#';
-  @Input() text: string = '';
-  @Input() icon: string = '';
-  @Input() loading: boolean = false;
-  @Input() target: string = '_self';
+
 }
