@@ -20,7 +20,6 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
           <app-link-list-item
             href="https://angular.dev/overview"
             text="Learn Angular Fundamentals">
-            no icon
           </app-link-list-item>
           
           <app-link-list-item
