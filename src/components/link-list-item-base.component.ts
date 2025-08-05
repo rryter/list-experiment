@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-link-list-item-base',
@@ -15,14 +15,14 @@ import { CommonModule } from '@angular/common';
         [attr.target]="linkTarget"
         [attr.rel]="linkTarget === '_blank' ? 'noopener noreferrer' : null"
       >
-        <div class="icon-container" [class.loading-icon]="loading">
+        <div *ngIf="hasIconContent || defaultIcon || loading" class="icon-container" [class.loading-icon]="loading">
           <div *ngIf="loading" class="loading-spinner"></div>
-          <ng-content select="[slot=icon]" *ngIf="!loading">
-            <span *ngIf="!loading && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></span>
-          </ng-content>
+          <ng-template #iconSlot><ng-content select="[slot=icon]"></ng-content></ng-template>
+          <ng-container *ngIf="!loading" [ngTemplateOutlet]="iconSlot"></ng-container>
+          <div *ngIf="!loading && !hasIconContent && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></div>
         </div>
-        <div class="content-area">
-         
+        <div class="content-area" [class.no-icon]="!hasIconContent && !defaultIcon && !loading">
+          <ng-content></ng-content>
         </div>
         <div class="action-area">
           <ng-content select="[slot=action]"></ng-content>
@@ -97,6 +97,10 @@ import { CommonModule } from '@angular/common';
       min-width: 0;
     }
 
+    .content-area.no-icon {
+      margin-left: 0;
+    }
+
     .action-area {
       flex-shrink: 0;
       transition: all 0.2s ease;
@@ -107,9 +111,20 @@ import { CommonModule } from '@angular/common';
     }
   `]
 })
-export class LinkListItemBaseComponent {
+export class LinkListItemBaseComponent implements AfterViewInit {
   @Input() href: string = '#';
   @Input() loading: boolean = false;
   @Input() linkTarget: string = '_self';
   @Input() defaultIcon: string = '';
+  
+  @ViewChild('iconSlot', { read: TemplateRef }) iconSlot!: TemplateRef<any>;
+  hasIconContent = false;
+  
+  constructor(private cdr: ChangeDetectorRef) {}
+  
+  ngAfterViewInit() {
+    // Check if there's any content projected into the icon slot
+    this.hasIconContent = this.iconSlot.elementRef?.nativeElement?.children?.length > 0;
+    this.cdr.detectChanges();
+  }
 }
