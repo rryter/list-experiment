@@ -15,11 +15,10 @@ import { CommonModule } from '@angular/common';
         [attr.target]="linkTarget"
         [attr.rel]="linkTarget === '_blank' ? 'noopener noreferrer' : null"
       >
-        <div *ngIf="hasIconContent || defaultIcon || loading" class="icon-container" [class.loading-icon]="loading">
           <div *ngIf="loading" class="loading-spinner"></div>
           <ng-content *ngIf="!loading" select="[slot=icon]"></ng-content>
           <div *ngIf="!loading && !hasIconContent && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></div>
-        </div>
+          
         <div class="content-area" [class.no-icon]="!hasIconContent && !defaultIcon && !loading">
           <ng-content></ng-content>
         </div>
