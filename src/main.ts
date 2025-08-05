@@ -34,9 +34,9 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
           
           <app-link-list-item
             href="https://angular.dev/guide"
-            text="Read the Developer Guide"
             [icon]="guideIcon"
             [loading]="loadingStates.guide">
+            Read the Developer Guide
             <svg slot="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 18l6-6-6-6"/>
             </svg>
