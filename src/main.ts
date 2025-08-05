@@ -100,6 +100,8 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
             text="Angular CLI Documentation"
             [icon]="cliIcon">
           </app-link-list-item>
+
+          <app-link-list-item-custom-xyz></app-link-list-item-custom-xyz>
         </app-link-list>
       </main>
       
