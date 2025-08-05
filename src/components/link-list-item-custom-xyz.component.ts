@@ -14,7 +14,7 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
       [defaultIcon]="icon"
       class="simple-link-item"
     >
-      Test
+      Testasdasd
       
      
     </app-link-list-item-base>
