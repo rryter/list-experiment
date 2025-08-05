@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
         </div>
         <div class="action-area">
           <ng-content select="[slot=action]">
-                     <svg slot="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg slot="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 18l6-6-6-6"/>
             </svg>
           </ng-content>
