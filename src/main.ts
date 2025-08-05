@@ -7,7 +7,7 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
 
 @Component({
   selector: 'app-root',
-  imports: [LinkListComponent, LinkListItemComponent, LinkListItemDocumentComponent],
+  imports: [LinkListComponent, LinkListItemComponent, Link LinkListItemDocumentComponent],
   template: `
     <div class="app-container">
       <header class="app-header">
