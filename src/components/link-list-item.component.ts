@@ -23,6 +23,7 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
       </div>
       
       <div slot="action" class="arrow">
+        action
         <ng-content select="[slot=arrow]">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M7 17L17 7M17 7H7M17 7V17"/>
