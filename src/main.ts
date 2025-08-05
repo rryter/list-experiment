@@ -104,7 +104,7 @@ import { LinkListItemXYZComponent  } from './components/link-list-item-custom-xy
 
           <app-link-list-item-custom-xyz 
             href="https://angular.dev/cli">
-            test asdsd asdasd
+            My Name is
           </app-link-list-item-custom-xyz>
         </app-link-list>
       </main>
