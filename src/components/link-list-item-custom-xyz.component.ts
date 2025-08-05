@@ -14,14 +14,7 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
       [defaultIcon]="icon"
       class="simple-link-item"
     >
-      <ng-content select="[slot=icon]" slot="icon"></ng-content>
-      
-      <div class="simple-content">
-        <ng-content>
-          <span *ngIf="text" class="link-text">{{ text }}</span>
-        </ng-content>
-      </div>
-      
+      test
      
     </app-link-list-item-base>
   `,
