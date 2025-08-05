@@ -4,7 +4,7 @@ import { LinkListComponent } from './components/link-list.component';
 import { LinkListItemBaseComponent } from './components/link-list-item-base.component';
 import { LinkListItemComponent } from './components/link-list-item.component';
 import { LinkListItemDocumentComponent } from './components/link-list-item-document.component';
-import { LinkListXYZComponent  } from './components/link-list-item-xyz.component';
+import { LinkListXYZComponent  } from './components/link-list-item-custom-xyz.component';
 
 @Component({
   selector: 'app-root',
