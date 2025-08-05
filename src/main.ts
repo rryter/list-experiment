@@ -102,7 +102,10 @@ import { LinkListItemXYZComponent  } from './components/link-list-item-custom-xy
             [icon]="cliIcon">
           </app-link-list-item>
 
-          <app-link-list-item-custom-xyz href="https://angular.dev/cli">test</app-link-list-item-custom-xyz>
+          <app-link-list-item-custom-xyz 
+            href="https://angular.dev/cli">
+            test asdsd
+          </app-link-list-item-custom-xyz>
         </app-link-list>
       </main>
       
