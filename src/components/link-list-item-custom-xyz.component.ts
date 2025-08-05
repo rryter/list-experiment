@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LinkListItemBaseComponent } from './link-list-item-base.component';
 
 @Component({
-  selector: 'app-link-list-item-custom-xyz',
+  selector: 'app-link-list-item',
   standalone: true,
   imports: [CommonModule, LinkListItemBaseComponent],
   template: `
@@ -14,7 +14,8 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
       [defaultIcon]="icon"
       class="simple-link-item"
     >
-      test
+      Test
+      
      
     </app-link-list-item-base>
   `,
@@ -74,6 +75,10 @@ import { LinkListItemBaseComponent } from './link-list-item-base.component';
     }
   `]
 })
-export class LinkListItemXYZComponent {
-
+export class LinkListItemComponent {
+  @Input() href: string = '#';
+  @Input() text: string = '';
+  @Input() icon: string = '';
+  @Input() loading: boolean = false;
+  @Input() target: string = '_self';
 }
