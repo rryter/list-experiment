@@ -30,6 +30,18 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       </a>
     </li>
   `,
+            <span *ngIf="!loading && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></span>
+          </ng-content>
+        </div>
+        <div class="content-area">
+         
+        </div>
+        <div class="action-area">
+          <ng-content select="[slot=action]"></ng-content>
+        </div>
+      </a>
+    </li>
+  `,
   styles: [`
     .link-item-base {
       list-style: none;
@@ -97,10 +109,6 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       min-width: 0;
     }
 
-    .content-area.no-icon {
-      margin-left: 0;
-    }
-
     .action-area {
       flex-shrink: 0;
       transition: all 0.2s ease;
@@ -111,20 +119,11 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
     }
   `]
 })
-export class LinkListItemBaseComponent implements AfterViewInit {
+export class LinkListItemBaseComponent {
   @Input() href: string = '#';
   @Input() loading: boolean = false;
   @Input() linkTarget: string = '_self';
   @Input() defaultIcon: string = '';
-  
-  @ViewChild('iconSlot', { read: TemplateRef }) iconSlot!: TemplateRef<any>;
-  hasIconContent = false;
-  
-  constructor(private cdr: ChangeDetectorRef) {}
-  
-  ngAfterViewInit() {
-    // Check if there's any content projected into the icon slot
-    this.hasIconContent = this.iconSlot.elementRef?.nativeElement?.children?.length > 0;
-    this.cdr.detectChanges();
-  }
 }
+}
+)
