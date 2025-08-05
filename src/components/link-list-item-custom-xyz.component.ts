@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LinkListItemBaseComponent } from './link-list-item-base.component';
 
 @Component({
-  selector: 'app-link-list-item',
+  selector: 'app-link-list-item-custom-xyz',
   standalone: true,
   imports: [CommonModule, LinkListItemBaseComponent],
   template: `
