@@ -7,7 +7,7 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
 
 @Component({
   selector: 'app-root',
-  imports: [LinkListComponent, LinkListItemBaseComponent, LinkListItemComponent, LinkListItemDocumentComponent],
+  imports: [LinkListComponent, LinkListItemComponent, LinkListItemDocumentComponent],
   template: `
     <div class="app-container">
       <header class="app-header">
@@ -17,7 +17,11 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
       
       <main class="app-main">
         <app-link-list title="Getting Started">
-        
+          <app-link-list-item
+            href="https://angular.dev/overview"
+            text="Learn Angular Fundamentals"
+            [icon]="angularIcon">
+          </app-link-list-item>
           
           <app-link-list-item
             href="https://angular.dev/tutorials"
