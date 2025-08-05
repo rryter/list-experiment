@@ -112,6 +112,7 @@ import { LinkListItemXYZComponent } from "./components/link-list-item-custom-xyz
             text="Angular on GitHub"
             [icon]="githubIcon"
           >
+          For real for real
           </app-link-list-item>
 
           <app-link-list-item
