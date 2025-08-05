@@ -227,7 +227,7 @@ export class App {
   loadingStates = {
     guide: false,
     api: false,
-    components: false,
+    components: true,
     forms: false
   };
   
