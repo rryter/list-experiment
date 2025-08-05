@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
           </ng-content>
         </div>
         <div class="content-area">
-          <ng-content></ng-content>
+         
         </div>
         <div class="action-area">
           <ng-content select="[slot=action]"></ng-content>
