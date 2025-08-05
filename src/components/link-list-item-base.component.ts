@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, Input, ContentChildren, ElementRef, QueryList, AfterContentInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-link-list-item-base',
@@ -17,24 +17,11 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       >
         <div *ngIf="hasIconContent || defaultIcon || loading" class="icon-container" [class.loading-icon]="loading">
           <div *ngIf="loading" class="loading-spinner"></div>
-          <ng-template #iconSlot><ng-content select="[slot=icon]"></ng-content></ng-template>
-          <ng-container *ngIf="!loading" [ngTemplateOutlet]="iconSlot"></ng-container>
+          <ng-content *ngIf="!loading" select="[slot=icon]"></ng-content>
           <div *ngIf="!loading && !hasIconContent && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></div>
         </div>
         <div class="content-area" [class.no-icon]="!hasIconContent && !defaultIcon && !loading">
           <ng-content></ng-content>
-        </div>
-        <div class="action-area">
-          <ng-content select="[slot=action]"></ng-content>
-        </div>
-      </a>
-    </li>
-  `,
-            <span *ngIf="!loading && defaultIcon" class="default-icon" [innerHTML]="defaultIcon"></span>
-          </ng-content>
-        </div>
-        <div class="content-area">
-         
         </div>
         <div class="action-area">
           <ng-content select="[slot=action]"></ng-content>
@@ -57,6 +44,7 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       background: white;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
+      padding: 16px;
       transition: all 0.2s ease;
       position: relative;
       overflow: hidden;
@@ -78,8 +66,11 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 48px;
+      height: 48px;
       background: #f3f4f6;
       border-radius: 10px;
+      margin-right: 16px;
       flex-shrink: 0;
       transition: background-color 0.2s ease;
     }
@@ -89,6 +80,8 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
     }
 
     .loading-spinner {
+      width: 20px;
+      height: 20px;
       border: 2px solid #e5e7eb;
       border-top: 2px solid #3b82f6;
       border-radius: 50%;
@@ -109,7 +102,12 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
       min-width: 0;
     }
 
+    .content-area.no-icon {
+      margin-left: 0;
+    }
+
     .action-area {
+      margin-left: 16px;
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
@@ -119,11 +117,20 @@ import { CommonModule, TemplateRef, ViewChild, AfterViewInit, ChangeDetectorRef 
     }
   `]
 })
-export class LinkListItemBaseComponent {
+export class LinkListItemBaseComponent implements AfterContentInit {
   @Input() href: string = '#';
   @Input() loading: boolean = false;
   @Input() linkTarget: string = '_self';
   @Input() defaultIcon: string = '';
+
+  @ContentChildren('[slot=icon]', { read: ElementRef }) projectedIconElements!: QueryList<ElementRef>;
+  
+  hasIconContent: boolean = false;
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  ngAfterContentInit() {
+    this.hasIconContent = (this.projectedIconElements?.length ?? 0) > 0;
+    this.cdr.detectChanges();
+  }
 }
-}
-)
