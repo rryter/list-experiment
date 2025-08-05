@@ -17,14 +17,7 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
       
       <main class="app-main">
         <app-link-list title="Getting Started">
-          <app-link-list-item
-            href="https://angular.dev/overview"
-            >
-            <div slot="icon">icon</div>
-            <div slot="content">
-              Learn Angular Fundamentals
-            </div>
-          </app-link-list-item>
+        
           
           <app-link-list-item
             href="https://angular.dev/tutorials"
