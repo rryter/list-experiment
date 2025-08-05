@@ -22,7 +22,7 @@ import { LinkListItemDocumentComponent } from './components/link-list-item-docum
             >
             <div slot="icon">icon</div>
             <div slot="content">
-            Learn Angular Fundamentals
+              Learn Angular Fundamentals
             </div>
           </app-link-list-item>
           
