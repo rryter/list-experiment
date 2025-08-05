@@ -103,9 +103,8 @@ import { LinkListItemXYZComponent  } from './components/link-list-item-custom-xy
           </app-link-list-item>
 
           <app-link-list-item-custom-xyz 
-            href="https://angular.dev/cli"
-             [icon]="cliIcon">
-            test asdsd
+            href="https://angular.dev/cli">
+            test asdsd asdasd
           </app-link-list-item-custom-xyz>
         </app-link-list>
       </main>
